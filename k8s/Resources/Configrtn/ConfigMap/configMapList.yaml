@@ -1,0 +1,23 @@
+kind: ConfigMapList
+apiVersion: v1
+metadata: #will complete metadata later
+  name: CM
+  namespace: default
+items:
+  - kind: ConfigMap
+    apiVersion: v1
+    metadata:
+      name: CM
+      namespace: default
+    data:
+      username1: <UTF-8 text>
+      my-password: <UTF-8 text>
+  - kind: ConfigMap
+    apiVersion: v1
+    metadata:
+      name: CM2
+      namespace: default
+    data:
+      username2: <UTF-8 text>
+      my-password: <UTF-8 text>
+      

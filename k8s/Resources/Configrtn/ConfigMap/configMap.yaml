@@ -1,0 +1,37 @@
+kind: ConfigMap
+apiVersion: v1
+metadata: #will complete metadata later
+  annotations:    # Stores arbitrary non-identifying metadata as key-value pairs
+    imageregistry: "https://hub.docker.com/"    # Stores image registry information
+    my-key: "value"    # Key without prefix; considered private to the user
+    example.com/build_version: "1.0.0"    # Key with DNS subdomain prefix and underscore
+    example.com/build.version: "1.0.0"    # Key containing a dot
+    example.com/build-version: "1.0.0"    # Key containing a hyphen
+    kubernetes.io/example: "value"    # Reserved prefix for Kubernetes core components
+    k8s.io/example: "value"    # Reserved prefix for Kubernetes core components
+    version: "1.0"    # Numeric-looking value stored as a string
+    count: "100"    # Numeric value must be represented as a string
+    enabled: "true"    # Boolean-looking value stored as a string
+    description: "Pod deployed for testing purpose"    # Whitespace is allowed in values
+    special: "hello@123#$%^&*()"    # Special characters are allowed in values
+    json-config: '{"app":"nginx","port":80}'    # Structured JSON data is allowed as a string
+    yaml-config: "app: nginx\nport: 80"    # Structured YAML data is allowed as a string
+    multiline: "Line 1\nLine 2\nLine 3"    # Multiple lines are allowed in values
+    binary-config: "SGVsbG8="    # Binary data (such as CBOR) should be Base64-encoded before storing
+  deletionGracePeriodSeconds: 30    # Grace period for deletion in seconds
+  name: CM
+  namespace: default
+immutable: false #data can be modified after creation; if set to true, data cannot be modified after creation
+data:    # Stores configuration data as key-value pairs in UTF-8 text format
+  username1: <UTF-8 text>    # Key containing alphanumeric characters
+  my-password: <UTF-8 text>    # Key containing a hyphen (-)
+  user_name: <UTF-8 text>    # Key containing an underscore (_)
+  app.config: <UTF-8 text>    # Key containing a dot (.)
+binaryData:    # Stores binary data (non-UTF-8 byte sequences), such as images, PDFs, certificates, or executable files, in Base64-encoded format
+  file123.bin: <Base64-encoded binary data>    # Key containing alphanumeric characters and a dot (.)
+  my-file.bin: <Base64-encoded binary data>    # Key containing a hyphen (-)
+  my_file.bin: <Base64-encoded binary data>    # Key containing an underscore (_)
+  my.file.bin: <Base64-encoded binary data>    # Key containing a dot (.)
+  # Keys in binaryData must not overlap with keys in data
+  # Requires Kubernetes 1.10+ apiserver and kubelet
+  # binaryData keys cannot be used as container environment variable sources; only data keys are supported

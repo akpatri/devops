@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: configmap-demo
+  namespace: default
+
+spec:
+  containers:
+    - name: app
+      image: nginx
+
+      env:
+        - name: USERNAME1
+          valueFrom:
+            configMapKeyRef:
+              name: CM # Name of the first ConfigMap
+              key: username1 # Key inside the ConfigMap's data field
+
+        - name: PASSWORD1
+          valueFrom:
+            configMapKeyRef:
+              name: CM
+              key: my-password # Key containing a hyphen
+
+        - name: USERNAME2
+          valueFrom:
+            configMapKeyRef:
+              name: CM2 # Name of the second ConfigMap
+              key: username2
+
+        - name: PASSWORD2
+          valueFrom:
+            configMapKeyRef:
+              name: CM2
+              key: my-password
+
+      volumeMounts:
+        - name: config-volume
+          mountPath: /etc/config/CM # Mount location for the first ConfigMap
+          readOnly: true
+
+        - name: config-volume2
+          mountPath: /etc/config/CM2 # Mount location for the second ConfigMap
+          readOnly: true
+
+  volumes:
+    - name: config-volume
+      configMap:
+        name: CM # Mounts all data keys from ConfigMap CM as files
+
+    - name: config-volume2
+      configMap:
+        name: CM2 # Mounts all data keys from ConfigMap CM2 as files
