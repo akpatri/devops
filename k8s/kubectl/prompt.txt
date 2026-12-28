@@ -1,0 +1,18 @@
+Given the provided documentation, create a beginner-friendly `.sh` file that explains every field, parameter, option, flag, and argument.
+
+Follow these guidelines:
+
+1. Write explanations directly as comments inside the `.sh` file.
+2. Prioritize practical examples with visual over theoretical explanations.
+3. Explain every field in simple language, assuming the reader is a beginner.
+4. Include realistic examples wherever possible.
+5. Include relevant real-world examples using the associated technology (e.g., Kubernetes YAML examples for kubectl commands).
+6. Explain default values, accepted values, and special behaviors.
+7. Cover both command-specific and inherited/global options.
+8. Group related options into clearly separated sections.
+9. Use consistent formatting and spaces for comment indentation.
+10. Keep explanations concise but understandable.
+
+The file does not need to be executable or syntactically valid. Its primary purpose is learning and reference.
+
+**Important:** Do not skip any fields from the provided documentation. Prefer showing what a parameter does through an example rather than explaining it through lengthy theory.
